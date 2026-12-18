@@ -9,24 +9,37 @@ use CodeIgniter\Database\BaseConnection;
 use Config\Database;
 
 /**
- * Service untuk penelusuran kontekstual arsip digital berbasis ICA Records in Contexts (RiC-CM v1.0).
- * Mengintegrasikan entitas RecordResource, Agent (Pencipta/Pengolah), Activity (Klasifikasi Urusan), dan Place (Lokasi).
+ * Contextual discovery service inspired by ICA Records in Contexts (RiC-CM v1.0 / RiC-O v1.0).
+ *
+ * Maps selected operational columns in Arteri-2 (data_arsip, master_kode) to RiC-O v1.0
+ * classes/properties and strictly separates documented metadata relations (`rico:`) from
+ * heuristic similarity links inferred via the Contextual Affinity Score (`arteri:`).
  */
 class RicContextualDiscoveryService
 {
     protected ?BaseConnection $db = null;
     protected ?ArsipModel $arsipModel = null;
 
-    // Bobot default untuk Contextual Affinity Score (CAS)
-    protected float $weightAgent = 0.35;
-    protected float $weightActivity = 0.45;
-    protected float $weightTemporal = 0.20;
-    protected float $temporalDecayDays = 365.0; // Waktu paruh temporal (dalam hari)
+    // Validation-calibrated default weights for Contextual Affinity Score (CAS)
+    protected float $weightAgent = 0.25;
+    protected float $weightActivity = 0.05;
+    protected float $weightTemporal = 0.70;
+    protected float $temporalDecayDays = 365.0; // Exponential decay time constant tau (days; t_1/2 ~= 253 days)
 
-    public function __construct(?BaseConnection $db = null, ?ArsipModel $arsipModel = null)
-    {
+    public function __construct(
+        ?BaseConnection $db = null,
+        ?ArsipModel $arsipModel = null,
+        float $weightAgent = 0.25,
+        float $weightActivity = 0.05,
+        float $weightTemporal = 0.70,
+        float $temporalDecayDays = 365.0
+    ) {
         $this->db = $db;
         $this->arsipModel = $arsipModel;
+        $this->weightAgent = $weightAgent;
+        $this->weightActivity = $weightActivity;
+        $this->weightTemporal = $weightTemporal;
+        $this->temporalDecayDays = $temporalDecayDays;
     }
 
     protected function getDb(): BaseConnection
@@ -46,7 +59,7 @@ class RicContextualDiscoveryService
     }
 
     /**
-     * Menghitung Contextual Affinity Score (CAS) antara dua record arsip secara murni (deterministik).
+     * Compute deterministic Contextual Affinity Score (CAS) between seed and candidate records.
      */
     public function computeAffinity(array $seed, array $candidate): array
     {
@@ -54,7 +67,7 @@ class RicContextualDiscoveryService
         $candDate = !empty($candidate['tanggal']) ? strtotime((string)$candidate['tanggal']) : 0;
         $diffDays = ($seedDate > 0 && $candDate > 0) ? abs($seedDate - $candDate) / (60 * 60 * 24) : 0;
 
-        // 1. Agent Affinity (Pencipta & Pengolah)
+        // 1. Agent Affinity (Creating Body & Operational Unit)
         $agentScore = 0.0;
         if (!empty($seed['pencipta']) && !empty($candidate['pencipta']) && $candidate['pencipta'] === $seed['pencipta']) {
             $agentScore += 0.6;
@@ -63,7 +76,7 @@ class RicContextualDiscoveryService
             $agentScore += 0.4;
         }
 
-        // 2. Activity / Function Affinity (Kode Klasifikasi)
+        // 2. Activity / Functional Classification Affinity
         $activityScore = 0.0;
         $seedKode = (string)($seed['kode'] ?? '');
         $candKode = (string)($candidate['kode'] ?? '');
@@ -75,18 +88,20 @@ class RicContextualDiscoveryService
                 $seedPrefix = explode('.', $seedKode)[0];
                 $candPrefix = explode('.', $candKode)[0];
                 if ($seedPrefix !== '' && $seedPrefix === $candPrefix) {
-                    $activityScore = 0.5; // Rumpun urusan sama
+                    $activityScore = 0.5;
                 }
             }
         }
 
-        // 3. Temporal Affinity (Exponential Decay)
-        $temporalScore = ($seedDate > 0 && $candDate > 0) ? exp(-1.0 * ($diffDays / $this->temporalDecayDays)) : 0.5;
+        // 3. Temporal Proximity Decay: exp(-|dt| / tau)
+        $temporalScore = ($seedDate > 0 && $candDate > 0)
+            ? exp(-1.0 * ($diffDays / $this->temporalDecayDays))
+            : 0.5;
 
-        // Total Contextual Affinity Score (CAS)
-        $totalCas = ($this->weightAgent * $agentScore) +
-                    ($this->weightActivity * $activityScore) +
-                    ($this->weightTemporal * $temporalScore);
+        // Weighted Contextual Affinity Score (CAS)
+        $totalCas = ($this->weightAgent * $agentScore)
+            + ($this->weightActivity * $activityScore)
+            + ($this->weightTemporal * $temporalScore);
 
         return [
             'cas_score' => round($totalCas, 4),
@@ -97,9 +112,10 @@ class RicContextualDiscoveryService
     }
 
     /**
-     * Mengambil jejaring rekaman terkait (Contextually Related Records) berdasarkan berkas jangkar (seed record).
+     * Retrieve top-K contextually related candidate records for a given seed record ID.
+     * Supports optional temporal pre-filter window (+/- $windowDays) for index-assisted pruning.
      */
-    public function findRelatedRecords(int $seedArsipId, int $limit = 10): array
+    public function findRelatedRecords(int $seedArsipId, int $limit = 10, ?int $windowDays = 365): array
     {
         $seed = $this->getArsipModel()->find($seedArsipId);
         if (!$seed) {
@@ -118,6 +134,16 @@ class RicContextualDiscoveryService
             ->where('a.id !=', $seedArsipId)
             ->where('a.deleted_at', null);
 
+        if ($windowDays !== null && !empty($seed['tanggal'])) {
+            $seedTs = strtotime((string)$seed['tanggal']);
+            if ($seedTs !== false) {
+                $minDate = date('Y-m-d', $seedTs - ($windowDays * 86400));
+                $maxDate = date('Y-m-d', $seedTs + ($windowDays * 86400));
+                $builder->where('a.tanggal >=', $minDate)
+                    ->where('a.tanggal <=', $maxDate);
+            }
+        }
+
         $builder->groupStart()
             ->where('a.pencipta', $seed['pencipta'])
             ->orWhere('a.unit_pengolah', $seed['unit_pengolah'])
@@ -133,8 +159,9 @@ class RicContextualDiscoveryService
             $scoredRecords[] = $candidate;
         }
 
-        usort($scoredRecords, function ($a, $b) {
-            return $b['cas_score'] <=> $a['cas_score'];
+        usort($scoredRecords, static function (array $a, array $b): int {
+            $cmp = $b['cas_score'] <=> $a['cas_score'];
+            return $cmp !== 0 ? $cmp : ((int)($a['id'] ?? 0) <=> (int)($b['id'] ?? 0));
         });
 
         $topRelated = array_slice($scoredRecords, 0, $limit);
@@ -145,73 +172,90 @@ class RicContextualDiscoveryService
             'stats' => [
                 'total_candidates_evaluated' => count($candidates),
                 'top_returned' => count($topRelated),
+                'window_days' => $windowDays,
                 'weights' => [
                     'agent' => $this->weightAgent,
                     'activity' => $this->weightActivity,
                     'temporal' => $this->weightTemporal,
+                    'tau_days' => $this->temporalDecayDays,
                 ],
             ],
         ];
     }
 
     /**
-     * Membangun representasi metadata semantik dalam format JSON-LD (RiC-O RDF).
+     * Build JSON-LD graph conforming to ICA RiC-O v1.0 (`rico:`) for documented metadata
+     * and local `arteri:` namespace for heuristic CAS-inferred contextual relations.
      */
     public function generateJsonLdGraph(array $arsip, array $relatedRecords = [], string $baseUrl = 'http://localhost:8082'): array
     {
         $id = $arsip['id'] ?? 0;
+        $baseUrl = rtrim($baseUrl, '/');
 
-        $graph = [
-            '@context' => [
-                'ric' => 'https://www.ica.org/standards/RiC/ontology#',
-                'rdfs' => 'http://www.w3.org/2000/01/rdf-schema#',
-                'xsd' => 'http://www.w3.org/2001/XMLSchema#',
+        $mainNode = [
+            '@id' => "{$baseUrl}/api/v1/arsip/{$id}",
+            '@type' => 'rico:Record',
+            'rico:identifier' => $arsip['noarsip'] ?? '',
+            'rico:title' => $arsip['uraian'] ?? '',
+            'rico:hasCreationDate' => [
+                '@type' => 'rico:SingleDate',
+                'rico:normalizedDateValue' => [
+                    '@value' => $arsip['tanggal'] ?? '',
+                    '@type' => 'xsd:date',
+                ],
             ],
-            '@graph' => [
-                [
-                    '@id' => "{$baseUrl}/arsip/detail/{$id}",
-                    '@type' => 'ric:Record',
-                    'ric:hasRecordIdentifier' => $arsip['noarsip'] ?? '',
-                    'ric:title' => $arsip['uraian'] ?? '',
-                    'ric:expressedDate' => $arsip['tanggal'] ?? '',
-                    'ric:hasCreator' => [
-                        '@id' => "{$baseUrl}/agent/pencipta/" . urlencode((string)($arsip['pencipta'] ?? '')),
-                        '@type' => 'ric:CorporateBody',
-                        'rdfs:label' => $arsip['pencipta'] ?? '',
-                    ],
-                    'ric:hasManagingAgent' => [
-                        '@id' => "{$baseUrl}/agent/pengolah/" . urlencode((string)($arsip['unit_pengolah'] ?? '')),
-                        '@type' => 'ric:CorporateBody',
-                        'rdfs:label' => $arsip['unit_pengolah'] ?? '',
-                    ],
-                    'ric:hasActivity' => [
-                        '@id' => "{$baseUrl}/activity/kode/" . urlencode((string)($arsip['kode'] ?? '')),
-                        '@type' => 'ric:Activity',
-                        'rdfs:label' => $arsip['kode'] ?? '',
-                    ],
-                    'ric:hasLocation' => [
-                        '@type' => 'ric:Place',
-                        'rdfs:label' => $arsip['lokasi'] ?? '',
-                    ],
-                ]
+            'rico:hasCreator' => [
+                '@id' => "{$baseUrl}/agent/pencipta/" . rawurlencode((string)($arsip['pencipta'] ?? '')),
+                '@type' => 'rico:CorporateBody',
+                'rdfs:label' => $arsip['pencipta'] ?? '',
+            ],
+            'rico:hasOrHadManager' => [
+                '@id' => "{$baseUrl}/agent/pengolah/" . rawurlencode((string)($arsip['unit_pengolah'] ?? '')),
+                '@type' => 'rico:CorporateBody',
+                'rdfs:label' => $arsip['unit_pengolah'] ?? '',
+            ],
+            'rico:resultsOrResultedFrom' => [
+                '@id' => "{$baseUrl}/activity/kode/" . rawurlencode((string)($arsip['kode'] ?? '')),
+                '@type' => 'rico:Activity',
+                'rico:identifier' => $arsip['kode'] ?? '',
+                'rdfs:label' => $arsip['nama_kode'] ?? ($arsip['kode'] ?? ''),
+            ],
+            'rico:hasOrHadLocation' => [
+                '@type' => 'rico:Place',
+                'rdfs:label' => $arsip['lokasi'] ?? '',
             ],
         ];
 
         if (!empty($relatedRecords)) {
-            $relatedNodes = [];
+            $inferredLinks = [];
             foreach ($relatedRecords as $rel) {
                 $relId = $rel['id'] ?? 0;
-                $relatedNodes[] = [
-                    '@id' => "{$baseUrl}/arsip/detail/{$relId}",
-                    '@type' => 'ric:Record',
-                    'ric:hasRecordIdentifier' => $rel['noarsip'] ?? '',
-                    'ric:title' => $rel['uraian'] ?? '',
-                    'ric:contextualAffinityScore' => $rel['cas_score'] ?? 0.0,
+                $inferredLinks[] = [
+                    '@type' => 'arteri:InferredContextualLink',
+                    'arteri:targetRecord' => [
+                        '@id' => "{$baseUrl}/api/v1/arsip/{$relId}",
+                        '@type' => 'rico:Record',
+                        'rico:identifier' => $rel['noarsip'] ?? '',
+                        'rico:title' => $rel['uraian'] ?? '',
+                    ],
+                    'arteri:contextualAffinityScore' => [
+                        '@value' => $rel['cas_score'] ?? 0.0,
+                        '@type' => 'xsd:decimal',
+                    ],
+                    'arteri:linkProvenance' => 'heuristic-cas-v1',
                 ];
             }
-            $graph['@graph'][0]['ric:isContextuallyRelatedTo'] = $relatedNodes;
+            $mainNode['arteri:hasInferredContextualRelation'] = $inferredLinks;
         }
 
-        return $graph;
+        return [
+            '@context' => [
+                'rico' => 'https://www.ica.org/standards/RiC/ontology#',
+                'arteri' => "{$baseUrl}/ns/discovery#",
+                'rdfs' => 'http://www.w3.org/2000/01/rdf-schema#',
+                'xsd' => 'http://www.w3.org/2001/XMLSchema#',
+            ],
+            '@graph' => [$mainNode],
+        ];
     }
 }

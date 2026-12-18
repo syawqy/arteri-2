@@ -71,6 +71,7 @@ final class ArsipContextApiTest extends CIUnitTestCase
         $this->assertArrayHasKey('seed', $body['data']);
         $this->assertArrayHasKey('related', $body['data']);
         $this->assertArrayHasKey('ric_jsonld', $body['data']);
-        $this->assertEquals('https://www.ica.org/standards/RiC/ontology#', $body['data']['ric_jsonld']['@context']['ric']);
+        $this->assertEquals('https://www.ica.org/standards/RiC/ontology#', $body['data']['ric_jsonld']['@context']['rico']);
+        $this->assertArrayHasKey('arteri', $body['data']['ric_jsonld']['@context']);
     }
 }

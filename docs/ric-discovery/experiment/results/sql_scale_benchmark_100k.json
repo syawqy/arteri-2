@@ -1,0 +1,164 @@
+{
+    "environment": {
+        "php_version": "8.4.9",
+        "sqlite_version": "3.46.0",
+        "os": "Windows 10.0",
+        "total_rows": 100000,
+        "db_file_size_mb": 44.69,
+        "insert_time_sec": 4.34,
+        "timed_queries": 100,
+        "arteri2_commit": "60b8b6c"
+    },
+    "mode1_current_or_predicate": {
+        "description": "Exact RicContextualDiscoveryService::findRelatedRecords OR-predicate + PHP computeAffinity + usort",
+        "candidates_per_query": {
+            "min": 4999,
+            "median": 4999,
+            "mean": 4999,
+            "p95": 4999,
+            "p99": 4999,
+            "max": 4999
+        },
+        "sql_fetch_ms": {
+            "min": 42.826,
+            "median": 49.243,
+            "mean": 50.214,
+            "p95": 57.892,
+            "p99": 64.473,
+            "max": 81.723
+        },
+        "php_score_sort_ms": {
+            "min": 78.789,
+            "median": 83.939,
+            "mean": 86.002,
+            "p95": 104.329,
+            "p99": 115.714,
+            "max": 120.174
+        },
+        "total_end_to_end_ms": {
+            "min": 122.311,
+            "median": 133.32,
+            "mean": 136.217,
+            "p95": 161.03,
+            "p99": 173.092,
+            "max": 179.967
+        },
+        "explain_query_plan": [
+            {
+                "id": 5,
+                "parent": 0,
+                "notused": 0,
+                "detail": "SCAN a"
+            },
+            {
+                "id": 18,
+                "parent": 0,
+                "notused": 0,
+                "detail": "SEARCH k USING INDEX sqlite_autoindex_master_kode_1 (kode=?) LEFT-JOIN"
+            }
+        ]
+    },
+    "mode2_composite_union_windowed": {
+        "description": "Composite B-tree indexed UNION pre-filter (+\/- 365 days window) + PHP computeAffinity + usort",
+        "candidates_per_query": {
+            "min": 915,
+            "median": 1648.5,
+            "mean": 1545.63,
+            "p95": 1718.05,
+            "p99": 1728.04,
+            "max": 1732
+        },
+        "sql_fetch_ms": {
+            "min": 13.874,
+            "median": 24.67,
+            "mean": 23.738,
+            "p95": 28.577,
+            "p99": 30.344,
+            "max": 32.68
+        },
+        "php_score_sort_ms": {
+            "min": 13.952,
+            "median": 24.692,
+            "mean": 24.15,
+            "p95": 30.839,
+            "p99": 35.631,
+            "max": 35.783
+        },
+        "total_end_to_end_ms": {
+            "min": 27.826,
+            "median": 49.378,
+            "mean": 47.888,
+            "p95": 59.312,
+            "p99": 63.786,
+            "max": 65.711
+        },
+        "explain_query_plan": [
+            {
+                "id": 2,
+                "parent": 0,
+                "notused": 0,
+                "detail": "CO-ROUTINE cand_ids"
+            },
+            {
+                "id": 4,
+                "parent": 2,
+                "notused": 0,
+                "detail": "COMPOUND QUERY"
+            },
+            {
+                "id": 5,
+                "parent": 4,
+                "notused": 0,
+                "detail": "LEFT-MOST SUBQUERY"
+            },
+            {
+                "id": 8,
+                "parent": 5,
+                "notused": 0,
+                "detail": "SEARCH data_arsip USING INDEX idx_pencipta_tgl (pencipta=? AND tanggal>? AND tanggal<?)"
+            },
+            {
+                "id": 26,
+                "parent": 4,
+                "notused": 0,
+                "detail": "UNION USING TEMP B-TREE"
+            },
+            {
+                "id": 29,
+                "parent": 26,
+                "notused": 0,
+                "detail": "SEARCH data_arsip USING INDEX idx_unit_tgl (unit_pengolah=? AND tanggal>? AND tanggal<?)"
+            },
+            {
+                "id": 47,
+                "parent": 4,
+                "notused": 0,
+                "detail": "UNION USING TEMP B-TREE"
+            },
+            {
+                "id": 50,
+                "parent": 47,
+                "notused": 0,
+                "detail": "SEARCH data_arsip USING INDEX idx_kode_tgl (kode=? AND tanggal>? AND tanggal<?)"
+            },
+            {
+                "id": 77,
+                "parent": 0,
+                "notused": 0,
+                "detail": "SCAN c"
+            },
+            {
+                "id": 80,
+                "parent": 0,
+                "notused": 0,
+                "detail": "SEARCH a USING INTEGER PRIMARY KEY (rowid=?)"
+            },
+            {
+                "id": 85,
+                "parent": 0,
+                "notused": 0,
+                "detail": "SEARCH k USING INDEX sqlite_autoindex_master_kode_1 (kode=?) LEFT-JOIN"
+            }
+        ]
+    }
+}

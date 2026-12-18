@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "total_records": 1000,
+  "dossier_records": 680,
+  "background_records": 320,
+  "total_dossiers": 100,
+  "val_queries": 20,
+  "test_queries": 80,
+  "cross_unit_dossiers": 40,
+  "domains": {
+    "TI.02": {
+      "dossiers": 25,
+      "records": 180,
+      "val_queries": 5,
+      "test_queries": 20
+    },
+    "KP.01": {
+      "dossiers": 25,
+      "records": 165,
+      "val_queries": 5,
+      "test_queries": 20
+    },
+    "PW.03": {
+      "dossiers": 25,
+      "records": 175,
+      "val_queries": 5,
+      "test_queries": 20
+    },
+    "KU.01": {
+      "dossiers": 25,
+      "records": 160,
+      "val_queries": 5,
+      "test_queries": 20
+    }
+  }
+}

@@ -1,0 +1,101 @@
+dossier_id,domain,domain_name,split,size,relevant_count_excl_seed,is_cross_unit_dossier,primary_creator,primary_unit,start_date,end_date,seed_record_id
+DOS-TI02-01,TI.02,IT Infrastructure Procurement,val,8,7,0,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2024-09-06,2024-11-20,5
+DOS-TI02-02,TI.02,IT Infrastructure Procurement,test,8,7,1,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2024-05-30,2024-08-18,13
+DOS-TI02-03,TI.02,IT Infrastructure Procurement,test,7,6,0,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2023-10-27,2023-12-23,20
+DOS-TI02-04,TI.02,IT Infrastructure Procurement,test,6,5,1,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2025-08-30,2025-10-20,27
+DOS-TI02-05,TI.02,IT Infrastructure Procurement,test,8,7,0,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2023-08-20,2023-11-04,34
+DOS-TI02-06,TI.02,IT Infrastructure Procurement,val,7,6,0,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2023-12-19,2024-02-14,41
+DOS-TI02-07,TI.02,IT Infrastructure Procurement,test,7,6,1,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2023-05-15,2023-08-09,48
+DOS-TI02-08,TI.02,IT Infrastructure Procurement,test,7,6,0,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2023-05-05,2023-06-23,55
+DOS-TI02-09,TI.02,IT Infrastructure Procurement,test,8,7,1,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2024-05-13,2024-07-26,63
+DOS-TI02-10,TI.02,IT Infrastructure Procurement,test,6,5,0,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2025-09-17,2025-11-01,70
+DOS-TI02-11,TI.02,IT Infrastructure Procurement,test,7,6,0,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2025-12-20,2026-02-02,76
+DOS-TI02-12,TI.02,IT Infrastructure Procurement,test,8,7,1,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2025-02-09,2025-04-05,84
+DOS-TI02-13,TI.02,IT Infrastructure Procurement,test,7,6,0,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2024-06-12,2024-08-15,91
+DOS-TI02-14,TI.02,IT Infrastructure Procurement,test,8,7,1,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2025-02-09,2025-04-09,99
+DOS-TI02-15,TI.02,IT Infrastructure Procurement,val,6,5,0,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2024-11-25,2025-01-29,106
+DOS-TI02-16,TI.02,IT Infrastructure Procurement,test,8,7,0,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2024-08-08,2024-10-27,113
+DOS-TI02-17,TI.02,IT Infrastructure Procurement,test,7,6,1,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2023-06-07,2023-08-06,120
+DOS-TI02-18,TI.02,IT Infrastructure Procurement,val,9,8,0,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2024-03-20,2024-06-04,128
+DOS-TI02-19,TI.02,IT Infrastructure Procurement,test,7,6,1,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2025-03-11,2025-05-30,136
+DOS-TI02-20,TI.02,IT Infrastructure Procurement,test,7,6,0,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2025-11-13,2026-01-22,143
+DOS-TI02-21,TI.02,IT Infrastructure Procurement,test,7,6,0,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2024-05-02,2024-07-14,150
+DOS-TI02-22,TI.02,IT Infrastructure Procurement,test,7,6,1,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2025-03-23,2025-05-29,157
+DOS-TI02-23,TI.02,IT Infrastructure Procurement,val,7,6,0,Dinas Komunikasi dan Informatika,Bidang Aplikasi Informatika,2025-08-17,2025-10-15,164
+DOS-TI02-24,TI.02,IT Infrastructure Procurement,test,7,6,1,Dinas Komunikasi dan Informatika,Bidang Keamanan Informasi,2023-04-07,2023-05-25,171
+DOS-TI02-25,TI.02,IT Infrastructure Procurement,test,6,5,0,Dinas Komunikasi dan Informatika,Bidang Infrastruktur TI,2023-08-24,2023-10-04,178
+DOS-KP01-01,KP.01,Civil Servant Recruitment,val,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2025-12-08,2026-02-15,184
+DOS-KP01-02,KP.01,Civil Servant Recruitment,test,6,5,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-11-22,2025-01-17,191
+DOS-KP01-03,KP.01,Civil Servant Recruitment,test,6,5,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2025-01-23,2025-03-14,197
+DOS-KP01-04,KP.01,Civil Servant Recruitment,test,7,6,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2024-12-12,2025-02-17,203
+DOS-KP01-05,KP.01,Civil Servant Recruitment,test,8,7,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2025-07-09,2025-09-24,211
+DOS-KP01-06,KP.01,Civil Servant Recruitment,test,6,5,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2024-08-16,2024-10-02,218
+DOS-KP01-07,KP.01,Civil Servant Recruitment,test,8,7,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2024-08-28,2024-10-26,225
+DOS-KP01-08,KP.01,Civil Servant Recruitment,val,6,5,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-01-21,2024-03-19,232
+DOS-KP01-09,KP.01,Civil Servant Recruitment,test,7,6,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2024-10-20,2025-01-01,238
+DOS-KP01-10,KP.01,Civil Servant Recruitment,val,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2024-05-19,2024-07-18,245
+DOS-KP01-11,KP.01,Civil Servant Recruitment,test,5,4,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-05-28,2024-07-12,251
+DOS-KP01-12,KP.01,Civil Servant Recruitment,test,6,5,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2024-08-16,2024-10-21,257
+DOS-KP01-13,KP.01,Civil Servant Recruitment,test,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2025-05-05,2025-07-09,263
+DOS-KP01-14,KP.01,Civil Servant Recruitment,test,6,5,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-07-10,2024-09-07,270
+DOS-KP01-15,KP.01,Civil Servant Recruitment,test,6,5,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2023-07-19,2023-08-27,276
+DOS-KP01-16,KP.01,Civil Servant Recruitment,val,6,5,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2023-06-25,2023-08-26,282
+DOS-KP01-17,KP.01,Civil Servant Recruitment,test,7,6,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-12-22,2025-03-08,288
+DOS-KP01-18,KP.01,Civil Servant Recruitment,test,6,5,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2025-10-28,2025-12-20,295
+DOS-KP01-19,KP.01,Civil Servant Recruitment,test,6,5,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2023-07-18,2023-09-22,301
+DOS-KP01-20,KP.01,Civil Servant Recruitment,test,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-12-08,2025-02-16,307
+DOS-KP01-21,KP.01,Civil Servant Recruitment,test,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2024-11-16,2025-01-14,314
+DOS-KP01-22,KP.01,Civil Servant Recruitment,test,6,5,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2023-11-27,2024-02-08,321
+DOS-KP01-23,KP.01,Civil Servant Recruitment,val,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengembangan Kompetensi,2024-08-02,2024-09-26,327
+DOS-KP01-24,KP.01,Civil Servant Recruitment,test,8,7,1,Badan Kepegawaian dan Pengembangan SDM,Bidang Pembinaan Pegawai,2023-01-20,2023-03-27,335
+DOS-KP01-25,KP.01,Civil Servant Recruitment,test,7,6,0,Badan Kepegawaian dan Pengembangan SDM,Bidang Pengadaan dan Mutasi,2023-08-26,2023-11-11,342
+DOS-PW03-01,PW.03,Inspectorate Internal Audit,test,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2025-05-05,2025-07-18,349
+DOS-PW03-02,PW.03,Inspectorate Internal Audit,test,6,5,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2023-03-09,2023-04-30,356
+DOS-PW03-03,PW.03,Inspectorate Internal Audit,test,6,5,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2025-02-10,2025-04-08,362
+DOS-PW03-04,PW.03,Inspectorate Internal Audit,test,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2023-09-05,2023-10-28,368
+DOS-PW03-05,PW.03,Inspectorate Internal Audit,test,8,7,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2025-06-14,2025-09-15,376
+DOS-PW03-06,PW.03,Inspectorate Internal Audit,val,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2025-08-14,2025-10-18,383
+DOS-PW03-07,PW.03,Inspectorate Internal Audit,test,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2023-11-13,2024-01-23,390
+DOS-PW03-08,PW.03,Inspectorate Internal Audit,val,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2024-09-26,2024-11-14,397
+DOS-PW03-09,PW.03,Inspectorate Internal Audit,test,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2025-09-15,2025-11-16,404
+DOS-PW03-10,PW.03,Inspectorate Internal Audit,test,6,5,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2024-11-30,2025-01-15,411
+DOS-PW03-11,PW.03,Inspectorate Internal Audit,test,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2025-02-24,2025-04-26,417
+DOS-PW03-12,PW.03,Inspectorate Internal Audit,test,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2023-08-10,2023-10-08,424
+DOS-PW03-13,PW.03,Inspectorate Internal Audit,test,8,7,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2024-05-18,2024-07-28,432
+DOS-PW03-14,PW.03,Inspectorate Internal Audit,test,6,5,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2025-12-06,2026-01-27,439
+DOS-PW03-15,PW.03,Inspectorate Internal Audit,val,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2025-11-08,2026-01-16,445
+DOS-PW03-16,PW.03,Inspectorate Internal Audit,test,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2023-01-25,2023-04-07,452
+DOS-PW03-17,PW.03,Inspectorate Internal Audit,val,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2024-05-24,2024-07-29,459
+DOS-PW03-18,PW.03,Inspectorate Internal Audit,test,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2025-01-15,2025-04-05,466
+DOS-PW03-19,PW.03,Inspectorate Internal Audit,test,8,7,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2024-03-02,2024-05-19,474
+DOS-PW03-20,PW.03,Inspectorate Internal Audit,test,8,7,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2025-10-29,2026-01-20,482
+DOS-PW03-21,PW.03,Inspectorate Internal Audit,test,8,7,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2025-01-06,2025-03-19,490
+DOS-PW03-22,PW.03,Inspectorate Internal Audit,test,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2025-02-14,2025-04-12,497
+DOS-PW03-23,PW.03,Inspectorate Internal Audit,val,6,5,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah II,2024-03-29,2024-06-01,504
+DOS-PW03-24,PW.03,Inspectorate Internal Audit,test,7,6,1,Inspektorat Daerah,Inspektorat Pembantu Wilayah III,2023-12-03,2024-01-26,510
+DOS-PW03-25,PW.03,Inspectorate Internal Audit,test,7,6,0,Inspektorat Daerah,Inspektorat Pembantu Wilayah I,2025-09-21,2025-11-17,517
+DOS-KU01-01,KU.01,Strategic Budget Planning,test,7,6,0,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2023-05-17,2023-07-26,524
+DOS-KU01-02,KU.01,Strategic Budget Planning,test,6,5,1,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2025-07-23,2025-09-23,531
+DOS-KU01-03,KU.01,Strategic Budget Planning,test,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2024-10-07,2024-12-09,537
+DOS-KU01-04,KU.01,Strategic Budget Planning,test,7,6,1,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2024-07-09,2024-09-08,543
+DOS-KU01-05,KU.01,Strategic Budget Planning,test,7,6,0,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2024-12-09,2025-02-11,550
+DOS-KU01-06,KU.01,Strategic Budget Planning,test,5,4,0,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2025-11-18,2025-12-23,556
+DOS-KU01-07,KU.01,Strategic Budget Planning,test,7,6,1,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2024-07-11,2024-09-16,562
+DOS-KU01-08,KU.01,Strategic Budget Planning,val,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2023-05-22,2023-07-17,569
+DOS-KU01-09,KU.01,Strategic Budget Planning,test,7,6,1,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2024-08-08,2024-10-21,575
+DOS-KU01-10,KU.01,Strategic Budget Planning,test,7,6,0,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2023-06-25,2023-08-23,582
+DOS-KU01-11,KU.01,Strategic Budget Planning,test,7,6,0,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2023-08-08,2023-09-21,589
+DOS-KU01-12,KU.01,Strategic Budget Planning,val,7,6,1,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2024-01-08,2024-03-07,596
+DOS-KU01-13,KU.01,Strategic Budget Planning,test,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2025-08-30,2025-10-19,603
+DOS-KU01-14,KU.01,Strategic Budget Planning,test,7,6,1,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2025-12-05,2026-02-08,609
+DOS-KU01-15,KU.01,Strategic Budget Planning,test,5,4,0,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2023-05-22,2023-07-02,615
+DOS-KU01-16,KU.01,Strategic Budget Planning,test,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2025-08-03,2025-09-15,621
+DOS-KU01-17,KU.01,Strategic Budget Planning,test,6,5,1,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2023-11-17,2024-01-28,627
+DOS-KU01-18,KU.01,Strategic Budget Planning,test,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2024-10-07,2024-11-24,633
+DOS-KU01-19,KU.01,Strategic Budget Planning,test,6,5,1,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2025-05-01,2025-07-01,639
+DOS-KU01-20,KU.01,Strategic Budget Planning,test,7,6,0,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2023-03-02,2023-04-18,645
+DOS-KU01-21,KU.01,Strategic Budget Planning,test,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2023-03-24,2023-05-18,652
+DOS-KU01-22,KU.01,Strategic Budget Planning,val,6,5,1,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2024-11-01,2024-12-18,658
+DOS-KU01-23,KU.01,Strategic Budget Planning,val,8,7,0,Badan Perencanaan Pembangunan Daerah,Bidang Anggaran Belanja,2024-10-28,2024-12-29,665
+DOS-KU01-24,KU.01,Strategic Budget Planning,val,6,5,1,Badan Perencanaan Pembangunan Daerah,Bidang Pengendalian Fiskal,2025-02-12,2025-03-22,672
+DOS-KU01-25,KU.01,Strategic Budget Planning,test,6,5,0,Badan Perencanaan Pembangunan Daerah,Bidang Perencanaan Makro,2024-02-08,2024-04-22,678

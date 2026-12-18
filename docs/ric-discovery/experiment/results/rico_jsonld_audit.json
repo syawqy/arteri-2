@@ -1,0 +1,93 @@
+{
+  "current_php_code_audit": {
+    "classes": {
+      "rico:Record": "VALID_RICO_V1",
+      "rico:CorporateBody": "VALID_RICO_V1",
+      "rico:Activity": "VALID_RICO_V1",
+      "rico:Place": "VALID_RICO_V1"
+    },
+    "properties": {
+      "rico:hasRecordIdentifier": "NON_STANDARD_REQUIRES_FIX",
+      "rico:title": "VALID_RICO_V1",
+      "rico:expressedDate": "VALID_RICO_V1",
+      "rico:hasCreator": "VALID_RICO_V1",
+      "rico:hasManagingAgent": "NON_STANDARD_REQUIRES_FIX",
+      "rico:hasActivity": "NON_STANDARD_REQUIRES_FIX",
+      "rico:hasLocation": "NON_STANDARD_REQUIRES_FIX",
+      "rico:isContextuallyRelatedTo": "NON_STANDARD_REQUIRES_FIX",
+      "rico:contextualAffinityScore": "NON_STANDARD_REQUIRES_FIX"
+    }
+  },
+  "submitted_paper_listing1_audit": {
+    "classes": {
+      "rico:Record": "VALID_RICO_V1",
+      "rico:CorporateBody": "VALID_RICO_V1",
+      "rico:Activity": "VALID_RICO_V1"
+    },
+    "properties": {
+      "rico:hasIdentifier": "NON_STANDARD_REQUIRES_FIX",
+      "rico:title": "VALID_RICO_V1",
+      "rico:hasCreator": "VALID_RICO_V1",
+      "rico:isAssociatedWith": "NON_STANDARD_REQUIRES_FIX",
+      "rico:isContextuallyRelatedTo": "NON_STANDARD_REQUIRES_FIX",
+      "rico:hasAffinityScore": "NON_STANDARD_REQUIRES_FIX"
+    }
+  },
+  "revised_compliant_jsonld": {
+    "@context": {
+      "rico": "https://www.ica.org/standards/RiC/ontology#",
+      "arteri": "https://arteri.local/ns/discovery#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "@id": "https://arteri.local/api/v1/arsip/1042",
+    "@type": "rico:Record",
+    "rico:identifier": "TI.02.02/2025/0088",
+    "rico:title": "Surat Perjanjian Kontrak Pelaksanaan Pengadaan Server Basis Data SPBE",
+    "rico:hasCreationDate": {
+      "@type": "rico:SingleDate",
+      "rico:normalizedDateValue": {
+        "@value": "2025-02-20",
+        "@type": "xsd:date"
+      }
+    },
+    "rico:hasCreator": {
+      "@id": "https://arteri.local/agent/pencipta/dinas-komunikasi-dan-informatika",
+      "@type": "rico:CorporateBody",
+      "rdfs:label": "Dinas Komunikasi dan Informatika"
+    },
+    "rico:hasOrHadManager": {
+      "@id": "https://arteri.local/agent/pengolah/bidang-infrastruktur-ti",
+      "@type": "rico:CorporateBody",
+      "rdfs:label": "Bidang Infrastruktur TI"
+    },
+    "rico:resultsOrResultedFrom": {
+      "@id": "https://arteri.local/activity/kode/TI.02.02",
+      "@type": "rico:Activity",
+      "rico:identifier": "TI.02.02",
+      "rdfs:label": "Pengadaan dan Lelang Infrastruktur TI"
+    },
+    "rico:hasOrHadLocation": {
+      "@type": "rico:Place",
+      "rdfs:label": "Depo Arsip Kominfo Rak A1"
+    },
+    "arteri:hasInferredContextualRelation": [
+      {
+        "@type": "arteri:InferredContextualLink",
+        "arteri:targetRecord": {
+          "@id": "https://arteri.local/api/v1/arsip/1044",
+          "@type": "rico:Record",
+          "rico:title": "Berita Acara Serah Terima Hasil Pekerjaan (BAST) Server Basis Data SPBE"
+        },
+        "arteri:contextualAffinityScore": {
+          "@value": 0.942,
+          "@type": "xsd:decimal"
+        },
+        "arteri:agentAffinity": 1.0,
+        "arteri:activityAffinity": 0.5,
+        "arteri:temporalAffinity": 0.884,
+        "arteri:linkProvenance": "heuristic-cas-v1"
+      }
+    ]
+  }
+}

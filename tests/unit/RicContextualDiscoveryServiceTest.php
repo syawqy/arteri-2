@@ -100,13 +100,16 @@ final class RicContextualDiscoveryServiceTest extends TestCase
         $this->assertIsArray($jsonLd);
         $this->assertArrayHasKey('@context', $jsonLd);
         $this->assertArrayHasKey('@graph', $jsonLd);
-        $this->assertEquals('https://www.ica.org/standards/RiC/ontology#', $jsonLd['@context']['ric']);
+        $this->assertEquals('https://www.ica.org/standards/RiC/ontology#', $jsonLd['@context']['rico']);
+        $this->assertArrayHasKey('arteri', $jsonLd['@context']);
 
         $mainNode = $jsonLd['@graph'][0];
-        $this->assertEquals('ric:Record', $mainNode['@type']);
-        $this->assertEquals('Laporan Tahunan Keuangan', $mainNode['ric:title']);
-        $this->assertArrayHasKey('ric:hasCreator', $mainNode);
-        $this->assertArrayHasKey('ric:isContextuallyRelatedTo', $mainNode);
-        $this->assertCount(1, $mainNode['ric:isContextuallyRelatedTo']);
+        $this->assertEquals('rico:Record', $mainNode['@type']);
+        $this->assertEquals('Laporan Tahunan Keuangan', $mainNode['rico:title']);
+        $this->assertArrayHasKey('rico:hasCreator', $mainNode);
+        $this->assertArrayHasKey('rico:hasOrHadManager', $mainNode);
+        $this->assertArrayHasKey('rico:resultsOrResultedFrom', $mainNode);
+        $this->assertArrayHasKey('arteri:hasInferredContextualRelation', $mainNode);
+        $this->assertCount(1, $mainNode['arteri:hasInferredContextualRelation']);
     }
 }
